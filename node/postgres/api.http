@@ -33,5 +33,5 @@ Content-Type: application/json
   "isCompleted": false
 }
 
-### Update a task
+### Delete a task
 DELETE {{baseUrl}}/{{path}}/{{deleteId}}

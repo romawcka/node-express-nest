@@ -1,9 +1,9 @@
 {
   "name": "rest-node-vanilla-local",
+  "description": "Node Vanilla Rest API with local db",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Node Vanilla Rest API with local db",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",

@@ -1,5 +1,6 @@
 {
   "name": "rest-node-nest-mongo",
+  "description": "Node/Nest Rest API with mongo db",
   "version": "1.0.0",
   "private": true,
   "type": "module",

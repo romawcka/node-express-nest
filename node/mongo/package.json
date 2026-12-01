@@ -1,5 +1,5 @@
 {
-  "name": "rest-node-mongo",
+  "name": "rest-node-vanilla-mongo",
   "description": "Node Vanilla Rest API with mongo db",
   "version": "1.0.0",
   "private": true,

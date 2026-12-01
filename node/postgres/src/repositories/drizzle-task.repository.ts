@@ -1,6 +1,6 @@
 import type { CreateTaskDto, UpdateTaskDto } from '@rest/contract';
 import { desc, eq } from 'drizzle-orm';
-import z from 'zod';
+import * as z from 'zod';
 import { db } from '../db/drizzle.ts';
 import { taskTable } from '../models/task.model.ts';
 import type { TaskRepository } from './task.repository.ts';

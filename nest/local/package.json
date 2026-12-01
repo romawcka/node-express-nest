@@ -1,5 +1,6 @@
 {
   "name": "rest-node-nest-local",
+  "description": "Node/Nest Rest API with local db",
   "version": "1.0.0",
   "private": true,
   "type": "module",

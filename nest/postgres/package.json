@@ -1,5 +1,6 @@
 {
   "name": "rest-node-nest-postgres",
+  "description": "Node/Nest Rest API with postgres db",
   "version": "1.0.0",
   "private": true,
   "type": "module",
