@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3103
+@path = tasks
+
+@currentId = 01a2339e-904e-731d-9f22-f2992a226c9c
+
+@updateId = 01a2339e-c0e1-7e27-be7b-d701a571c8c4
+
+@deleteId = 01a2339e-c0e1-7e27-be7b-d701a571c8c4
+
+### Health
+GET {{baseUrl}}/health
+
+### List tasks
+GET {{baseUrl}}/{{path}}
+
+### Get one task
+GET {{baseUrl}}/{{path}}/{{currentId}}
+
+### Create a task
+POST {{baseUrl}}/{{path}}
+Content-Type: application/json
+
+{
+  "title": "Third task",
+  "isCompleted": true
+}
+
+### Update a task
+PATCH {{baseUrl}}/{{path}}/{{updateId}}
+Content-Type: application/json
+
+{
+  "isCompleted": false
+}
+
+### Update a task
+DELETE {{baseUrl}}/{{path}}/{{deleteId}}
