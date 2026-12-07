@@ -7,7 +7,7 @@ const IS_COMPLETED_BOOLEAN = "isCompleted must be a boolean";
 const BODY_JSON = "body must be a JSON object";
 const ONE_FIELD_REQUIRED = "at least one field is required";
 
-const TaskSchema = z.object(
+export const TaskSchema = z.object(
   {
     id: z.string(),
     title: z

@@ -10,6 +10,7 @@
     "dev": "turbo dev",
     "dev:node": "turbo dev --filter=\"./node/*\"",
     "dev:express": "turbo dev --filter=\"./express/*\"",
+    "dev:fastify": "turbo dev --filter=\"./fastify/*\"",
     "dev:nest": "turbo dev --filter=\"./nest/*\"",
     "build": "turbo build",
     "typecheck": "turbo typecheck",

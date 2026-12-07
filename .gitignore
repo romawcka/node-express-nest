@@ -23,3 +23,7 @@ coverage
 # OS / editors
 .DS_Store
 .idea
+
+# local study notes (not committed)
+fastify/GUIDE.md
+fastify/FASTIFY-VS-EXPRESS.md

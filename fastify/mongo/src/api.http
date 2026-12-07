@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3402
+@path = tasks
+
+@taskId = 6b17097f9d5a0825623f122f
+
+### Health → 200 { status, db }
+GET {{baseUrl}}/health
+
+### List tasks (newest first)
+GET {{baseUrl}}/{{path}}
+
+### Create a task → 201
+POST {{baseUrl}}/{{path}}
+Content-Type: application/json
+
+{
+  "title": "Second task",
+  "isCompleted": true
+}
+
+### Get task by id → 200
+GET {{baseUrl}}/{{path}}/{{taskId}}
+
+### Update a task → 200
+PATCH {{baseUrl}}/{{path}}/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Delete a task → 204 (second time → 404)
+DELETE {{baseUrl}}/{{path}}/{{taskId}}
