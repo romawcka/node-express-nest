@@ -1,12 +1,12 @@
 import type { FastifyPluginAsyncZod } from '@fastify/type-provider-zod';
 import { CreateTaskSchema, UpdateTaskSchema } from '@rest/contract';
+import type { FastifyInstance } from 'fastify';
 import { TaskNotFoundError } from '../errors/task.error.ts';
-import type { TaskRepository } from '../repositories/task.repository.ts';
 import { TaskListResponseSchema, TaskParamsSchema, TaskResponseSchema } from '../schemas/task.schema.ts';
 
 const taskRoute: FastifyPluginAsyncZod = async (app) => {
   // Throws FST_ERR_DEC_UNDECLARED at boot if the repository plugin was not registered.
-  const tasks = app.getDecorator<TaskRepository>('taskRepository');
+  const tasks = app.getDecorator<FastifyInstance['taskRepository']>('taskRepository');
 
   app.get('/', { schema: { response: { 200: TaskListResponseSchema } } }, async () => ({
     tasks: await tasks.findAll(),

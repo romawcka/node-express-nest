@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:3403
+@path = tasks
+@taskId = {{createTask.response.body.task.id}}
+@missingId = 019a0000-0000-7000-8000-000000000000
+
+### Health → 200 { status, db: up | down }
+GET {{baseUrl}}/health
+
+### Health with a trailing slash → 200 (ignoreTrailingSlash)
+GET {{baseUrl}}/health/
+
+### List tasks (newest first)
+GET {{baseUrl}}/{{path}}
+
+### Create a task → 201
+# @name createTask
+POST {{baseUrl}}/{{path}}
+Content-Type: application/json
+
+{
+  "title": "First task"
+}
+
+### Create a task: invalid body → 400 (zod messages joined with "; ")
+POST {{baseUrl}}/{{path}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "isCompleted": "yes"
+}
+
+### Create a task: unsupported content type → 415
+POST {{baseUrl}}/{{path}}
+Content-Type: application/xml
+
+<task />
+
+### Get task by id → 200
+GET {{baseUrl}}/{{path}}/{{taskId}}
+
+### Get task: malformed id → 404
+GET {{baseUrl}}/{{path}}/1
+
+### Get task: valid uuid, no such row → 404
+GET {{baseUrl}}/{{path}}/{{missingId}}
+
+### Update a task → 200
+PATCH {{baseUrl}}/{{path}}/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Update a task: empty object → 400
+PATCH {{baseUrl}}/{{path}}/{{taskId}}
+Content-Type: application/json
+
+{}
+
+### Delete a task → 204 (second time → 404)
+DELETE {{baseUrl}}/{{path}}/{{taskId}}
+
+### CORS preflight for PATCH → 204
+OPTIONS {{baseUrl}}/{{path}}
+Origin: http://localhost:5173
+Access-Control-Request-Method: PATCH
+Access-Control-Request-Headers: content-type
+
+### Unknown route → 404 { message }
+GET {{baseUrl}}/unknown
